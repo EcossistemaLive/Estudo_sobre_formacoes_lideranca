@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership & Management | Live Consultoria</title>
+    
+    <!-- Critical CSS (FCP < 50ms) -->
+    <style>
+        :root {
+            /* Atmosfera (Backgrounds) */
+            --live-deep: #06192a;
+            
+            /* Superfícies (Refractive Glass) */
+            --live-glass: rgba(10, 36, 61, 0.70);
+            --live-glass-hover: rgba(15, 45, 75, 0.85);
+            --glass-blur: blur(16px) saturate(180%);
+
+            /* Luz & Ação */
+            --live-accent: #00e800;
+            --live-accent-dim: rgba(0, 232, 0, 0.15);
+            --kinetic-gradient: linear-gradient(90deg, #ffffff 0%, #cccccc 50%, #00e800 100%);
+            
+            /* Física de Animação (Micro-Springs) */
+            --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-fluid: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+            /* Bordas Inteligentes */
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(0, 232, 0, 0.4);
+
+            /* Tipografia Dinâmica */
+            --font-ui: 'Poppins', sans-serif;
+            --font-analytical: 'Poppins', sans-serif; /* Transita via IA */
+            --font-h1: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--live-deep);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: var(--font-ui);
+            transition: font-family 1s var(--ease-fluid);
+        }
+
+        /* Camadas de Ambiente */
+        .layer-base {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--live-deep);
+            z-index: -3;
+        }
+
+        .layer-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.4;
+            z-index: -2;
+        }
+
+        .layer-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            /* Aurora Boreal (Mobile) */
+            background: radial-gradient(circle at 50% 0%, var(--live-accent-dim), transparent 50%),
+                        radial-gradient(circle at 100% 100%, rgba(10, 36, 61, 0.8), transparent 50%);
+        }
+        
+        /* Loading base instantâneo da logo */
+        .nav-brand img {
+            max-width: 150px;
+            height: auto;
+        }
+    </style>
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Estilos Avançados V6.0 -->
+    <style>
+        /* Tipografia de IA (Analytical Mode) */
+        body.analytical-mode {
+            --font-analytical: 'Merriweather', serif;
+        }
+
+        h1, h2, h3, h4, .ui-text {
+            font-family: var(--font-ui);
+        }
+
+        p, .reading-text {
+            font-family: var(--font-analytical);
+            transition: font-family 0.8s var(--ease-fluid);
+            line-height: 1.8;
+            color: #d1d5db;
+        }
+
+        /* H1 Cinético */
+        .kinetic-title {
+            background: var(--kinetic-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            transition: letter-spacing 0.1s linear, background-position 0.1s linear;
+        }
+
+        /* Halo Cards (Física e Refração) */
+        .halo-card {
+            background: var(--live-glass);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            transition: transform 0.4s var(--spring-bounce), box-shadow 0.4s var(--spring-bounce), border-color 0.4s var(--ease-fluid);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .halo-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Ghost Neon Buttons */
+        .ghost-neon {
+            background: transparent;
+            border: 1px solid var(--live-accent);
+            color: var(--live-accent);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s var(--spring-bounce), background 0.3s var(--ease-fluid), color 0.3s var(--ease-fluid), box-shadow 0.3s var(--ease-fluid);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ghost-neon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150%;
+            height: 150%;
+            background: var(--live-accent-dim);
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            transition: transform 0.5s var(--ease-fluid);
+            z-index: -1;
+        }
+
+        .ghost-neon:hover {
+            background: var(--live-accent-dim);
+            box-shadow: 0 0 20px var(--live-accent-dim);
+        }
+
+        .ghost-neon:active {
+            transform: scale(0.95);
+        }
+
+        /* Mobile specific adjustments (Fitts's Law) */
+        .mobile-scroll-x {
+            overflow-x: auto;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* IE and Edge */
+            scroll-snap-type: x mandatory;
+        }
+        .mobile-scroll-x::-webkit-scrollbar {
+            display: none;
+        }
+        .mobile-scroll-x > div {
+            scroll-snap-align: center;
+        }
+
+        /* Desktop interactions */
+        @media (hover: hover) {
+            .layer-light {
+                background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 232, 0, 0.08), transparent 40%);
+            }
+            
+            .halo-card:hover {
+                transform: translateY(-8px);
+                border-color: var(--border-active);
+                box-shadow: 0 10px 40px rgba(0, 232, 0, 0.1);
+            }
+        }
+
+        /* Header Navbar */
+        header {
+            background: rgba(6, 25, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--live-deep); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2); 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--live-accent); 
+        }
+
+        .ai-status {
+            font-size: 0.75rem;
+            color: var(--live-accent);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            opacity: 0.7;
+        }
+        .ai-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--live-accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 var(--live-accent-dim); }
+            70% { box-shadow: 0 0 0 6px transparent; }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Environment Layers -->
+    <div class="layer-base"></div>
+    <div class="layer-texture"></div>
+    <div class="layer-light" id="dynamicLight"></div>
+
+    <!-- Header / Nav -->
+    <header class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center transition-all duration-300" id="header">
+        <div class="nav-brand">
+            <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria Logo" width="150" height="auto" loading="eager">
+        </div>
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium ui-text">
+            <a href="#overview" class="hover:text-[#00e800] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e800] rounded px-2 py-1">Visão Geral</a>
+            <a href="#pricing" class="hover:text-[#00e800] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e800] rounded px-2 py-1">Preços</a>
+            <a href="#competitors" class="hover:text-[#00e800] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e800] rounded px-2 py-1">Concorrentes</a>
+            <a href="#applications" class="hover:text-[#00e800] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e800] rounded px-2 py-1">Aplicações</a>
+            <div class="ai-status ml-4" id="aiStatus" title="Monitorando comportamento de leitura">
+                <div class="ai-dot"></div>
+                IA: Fast Mode
+            </div>
+        </div>
+        <button class="md:hidden text-white" aria-label="Menu">
+            <i data-lucide="menu"></i>
+        </button>
+    </header>
+
+    <main class="pt-32 pb-20 px-4 md:px-8 max-w-7xl mx-auto">
+        
+        <!-- Hero Section -->
+        <section class="text-center mb-24 relative">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] text-xs text-gray-300 mb-6 ui-text">
+                <i data-lucide="award" class="w-4 h-4 text-[#00e800]"></i>
+                Análise Competitiva
+            </div>
+            <h1 class="kinetic-title text-4xl md:text-6xl font-bold mb-6 tracking-tight leading-tight" id="mainTitle">
+                Educação Executiva Top Tier:<br> Wharton vs. Mercado Global
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 reading-text">
+                Uma análise aprofundada da trilha de Leadership and Management da Wharton e seus principais concorrentes globais. Da formação de C-Suite a certificados de liderança digital flexíveis.
+            </p>
+        </section>
+
+        <!-- Section 1: Overview -->
+        <section id="overview" class="mb-24 scroll-mt-32">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-lg bg-[rgba(0,232,0,0.1)] flex items-center justify-center border border-[#00e800]/20">
+                    <i data-lucide="layers" class="text-[#00e800]"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-semibold ui-text">Visão Geral da Trilha Wharton</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="halo-card p-8">
+                    <i data-lucide="briefcase" class="w-8 h-8 text-[#00e800] mb-6"></i>
+                    <h3 class="text-xl font-semibold mb-4 ui-text text-white">General Management & C-Suite</h3>
+                    <p class="text-sm reading-text">Programas imersivos (AMP, General Management Program, Owner/President/CEO) pensados para executivos seniores em transição para o mais alto nível hierárquico, concedendo status de alumni e envolvendo projetos estratégicos intensos.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="halo-card p-8">
+                    <i data-lucide="users" class="w-8 h-8 text-[#00e800] mb-6"></i>
+                    <h3 class="text-xl font-semibold mb-4 ui-text text-white">Liderança Temática e Sênior</h3>
+                    <p class="text-sm reading-text">Foco em competências específicas como mudança organizacional, liderança de times, governança de conselhos e tomada de decisão estratégica. Inclui programas como Executive Development Program e CEO Academy.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="halo-card p-8">
+                    <i data-lucide="monitor-smartphone" class="w-8 h-8 text-[#00e800] mb-6"></i>
+                    <h3 class="text-xl font-semibold mb-4 ui-text text-white">Certificados Digitais (Online)</h3>
+                    <p class="text-sm reading-text">Formações flexíveis e de menor custo (Digital Leadership, Leadership and Management Certificate) focados em gestores de nível médio/alto que buscam fundamentos de gestão e selo Wharton sem afastamento integral.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Pricing Tiers -->
+        <section id="pricing" class="mb-24 scroll-mt-32">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-lg bg-[rgba(0,232,0,0.1)] flex items-center justify-center border border-[#00e800]/20">
+                    <i data-lucide="dollar-sign" class="text-[#00e800]"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-semibold ui-text">Estrutura e Preços dos Programas</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Linha de conexão visual (apenas desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#00e800]/20 to-transparent -z-10"></div>
+
+                <div class="halo-card p-8 border-t-4 border-t-gray-600">
+                    <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 ui-text">Flexível / Online</div>
+                    <div class="text-3xl font-bold text-white mb-6 ui-text">~ $3K - $4.4K</div>
+                    <ul class="space-y-4 mb-8 text-sm reading-text">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-[#00e800] mt-1 shrink-0"></i>Digital Leadership (2-3h semanais)</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-[#00e800] mt-1 shrink-0"></i>Leadership & Management (Self-paced)</li>
+                    </ul>
+                </div>
+
+                <div class="halo-card p-8 border-t-4 border-t-[#00e800]/50 transform md:-translate-y-4">
+                    <div class="text-xs font-semibold text-[#00e800] uppercase tracking-wider mb-2 ui-text">Liderança Sênior / EDP</div>
+                    <div class="text-4xl font-bold text-white mb-6 ui-text shadow-sm">~ $30K</div>
+                    <ul class="space-y-4 mb-8 text-sm reading-text">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-[#00e800] mt-1 shrink-0"></i>Executive Development Program</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-[#00e800] mt-1 shrink-0"></i>Gestão de Mudança e Estratégia</li>
+                    </ul>
+                </div>
+
+                <div class="halo-card p-8 border-t-4 border-t-[#00e800]">
+                    <div class="text-xs font-semibold text-[#00e800] uppercase tracking-wider mb-2 ui-text">Flagship / C-Suite</div>
+                    <div class="text-4xl font-bold text-white mb-6 ui-text">~ $72K - $115K</div>
+                    <ul class="space-y-4 mb-8 text-sm reading-text">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-[#00e800] mt-1 shrink-0"></i>Advanced Management Program (AMP)</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-[#00e800] mt-1 shrink-0"></i>General Management Program</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-[#00e800] mt-1 shrink-0"></i>Status de Alumni formal</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Competitors -->
+        <section id="competitors" class="mb-24 scroll-mt-32">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 rounded-lg bg-[rgba(0,232,0,0.1)] flex items-center justify-center border border-[#00e800]/20">
+                    <i data-lucide="globe" class="text-[#00e800]"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-semibold ui-text">Concorrentes Globais (Ivy League & Top Tiers)</h2>
+            </div>
+            <p class="mb-8 reading-text text-gray-400">Escolas que disputam diretamente o posicionamento e o público (Média e Alta liderança) com os programas da Wharton.</p>
+
+            <!-- Abas Deslizantes Inteligentes para Mobile -->
+            <div class="mobile-scroll-x flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 pb-6 w-full snap-x">
+                
+                <!-- Competitor Card -->
+                <div class="halo-card p-6 min-w-[280px] md:min-w-0 snap-center flex-shrink-0">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="font-bold text-lg text-white ui-text">Harvard</h4>
+                        <span class="bg-gray-800 text-xs px-2 py-1 rounded border border-gray-600">AMP</span>
+                    </div>
+                    <p class="text-sm reading-text mb-4">Advanced Management Program para executivos C-level. 7 semanas full-time no campus.</p>
+                    <div class="mt-auto border-t border-[rgba(255,255,255,0.1)] pt-4 flex justify-between items-center text-sm">
+                        <span class="text-gray-400"><i data-lucide="map-pin" class="w-3 h-3 inline mr-1"></i>Presencial</span>
+                        <span class="text-[#00e800] font-semibold">~$80.000</span>
+                    </div>
+                </div>
+
+                <div class="halo-card p-6 min-w-[280px] md:min-w-0 snap-center flex-shrink-0">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="font-bold text-lg text-white ui-text">Stanford</h4>
+                        <span class="bg-gray-800 text-xs px-2 py-1 rounded border border-gray-600">SEP & Curtos</span>
+                    </div>
+                    <p class="text-sm reading-text mb-4">Executive Program (6 semanas) e programas curtos de 5 dias em liderança e poder.</p>
+                    <div class="mt-auto border-t border-[rgba(255,255,255,0.1)] pt-4 flex justify-between items-center text-sm">
+                        <span class="text-gray-400"><i data-lucide="layers" class="w-3 h-3 inline mr-1"></i>Híbrido/Pres.</span>
+                        <span class="text-[#00e800] font-semibold">$16K - $89K</span>
+                    </div>
+                </div>
+
+                <div class="halo-card p-6 min-w-[280px] md:min-w-0 snap-center flex-shrink-0">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="font-bold text-lg text-white ui-text">MIT Sloan</h4>
+                        <span class="bg-gray-800 text-xs px-2 py-1 rounded border border-gray-600">EPGM</span>
+                    </div>
+                    <p class="text-sm reading-text mb-4">Foco forte em visão integrada de gestão e inovação (10+ anos exp). 7 meses híbrido.</p>
+                    <div class="mt-auto border-t border-[rgba(255,255,255,0.1)] pt-4 flex justify-between items-center text-sm">
+                        <span class="text-gray-400"><i data-lucide="laptop" class="w-3 h-3 inline mr-1"></i>Híbrido</span>
+                        <span class="text-[#00e800] font-semibold">$40.500</span>
+                    </div>
+                </div>
+
+                <div class="halo-card p-6 min-w-[280px] md:min-w-0 snap-center flex-shrink-0">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="font-bold text-lg text-white ui-text">Yale</h4>
+                        <span class="bg-gray-800 text-xs px-2 py-1 rounded border border-gray-600">YGELP</span>
+                    </div>
+                    <p class="text-sm reading-text mb-4">Preparação C-Suite com foco em negócios globais. 8 meses com módulos em Yale e fora.</p>
+                    <div class="mt-auto border-t border-[rgba(255,255,255,0.1)] pt-4 flex justify-between items-center text-sm">
+                        <span class="text-gray-400"><i data-lucide="globe" class="w-3 h-3 inline mr-1"></i>Presencial</span>
+                        <span class="text-[#00e800] font-semibold">$65.000</span>
+                    </div>
+                </div>
+
+                <div class="halo-card p-6 min-w-[280px] md:min-w-0 snap-center flex-shrink-0">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="font-bold text-lg text-white ui-text">INSEAD</h4>
+                        <span class="bg-gray-800 text-xs px-2 py-1 rounded border border-gray-600">AMP</span>
+                    </div>
+                    <p class="text-sm reading-text mb-4">Perspectiva global forte (campus Singapura/Europa) para seniores. 4 semanas em módulos.</p>
+                    <div class="mt-auto border-t border-[rgba(255,255,255,0.1)] pt-4 flex justify-between items-center text-sm">
+                        <span class="text-gray-400"><i data-lucide="plane" class="w-3 h-3 inline mr-1"></i>Presencial</span>
+                        <span class="text-[#00e800] font-semibold">~65.900 SGD</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4: What they have in common -->
+        <section class="mb-24">
+            <div class="halo-card p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 opacity-5">
+                    <i data-lucide="fingerprint" class="w-48 h-48"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-8 ui-text relative z-10 text-white">O DNA Compartilhado do Ensino Top Tier</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+                    <div class="flex gap-4">
+                        <i data-lucide="target" class="w-6 h-6 text-[#00e800] shrink-0 mt-1"></i>
+                        <div>
+                            <h5 class="font-semibold text-white mb-1">Público de Alta Senioridade</h5>
+                            <p class="text-sm text-gray-400 reading-text">Executivos com 10+ anos de experiência, liderando pessoas, P&L ou com grande influência corporativa.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <i data-lucide="book-open" class="w-6 h-6 text-[#00e800] shrink-0 mt-1"></i>
+                        <div>
+                            <h5 class="font-semibold text-white mb-1">Currículo General Management</h5>
+                            <p class="text-sm text-gray-400 reading-text">Estratégia, finanças executivas, inovação, influência, e liderança em tempos de transformação.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <i data-lucide="users" class="w-6 h-6 text-[#00e800] shrink-0 mt-1"></i>
+                        <div>
+                            <h5 class="font-semibold text-white mb-1">Brand & Rede Global</h5>
+                            <p class="text-sm text-gray-400 reading-text">O valor intrínseco de se tornar Alumni, expandir o selo no currículo e acessar a elite corporativa.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <i data-lucide="zap" class="w-6 h-6 text-[#00e800] shrink-0 mt-1"></i>
+                        <div>
+                            <h5 class="font-semibold text-white mb-1">Aplicação & ROI Imediato</h5>
+                            <p class="text-sm text-gray-400 reading-text">Resolução de desafios estratégicos reais das empresas, uso de coaching e laboratório de execução.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Applications -->
+        <section id="applications" class="mb-24 scroll-mt-32">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-lg bg-[rgba(0,232,0,0.1)] flex items-center justify-center border border-[#00e800]/20">
+                    <i data-lucide="compass" class="text-[#00e800]"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-semibold ui-text">Aplicações Práticas (Use Cases)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="halo-card p-6">
+                    <div class="bg-gray-800 w-10 h-10 rounded mb-4 flex items-center justify-center border border-gray-600">
+                        <span class="text-[#00e800] font-bold">1</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-3 ui-text">Carreira Individual</h4>
+                    <p class="text-sm reading-text mb-4 text-gray-400">
+                        Laboratório seguro para testar estilos e habilidades para C-Suite. 
+                        Aceleração e "ponte" para gestores de nível médio usando certificados online para escalar fundamentos antes do AMP.
+                    </p>
+                </div>
+                
+                <div class="halo-card p-6">
+                    <div class="bg-gray-800 w-10 h-10 rounded mb-4 flex items-center justify-center border border-gray-600">
+                        <span class="text-[#00e800] font-bold">2</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-3 ui-text">Empresas & Conselhos</h4>
+                    <p class="text-sm reading-text mb-4 text-gray-400">
+                        Alinhamento de governança e criação de valor em Boards. Melhoria no engajamento e redução de resistência em transformações culturais/digitais críticas.
+                    </p>
+                </div>
+
+                <div class="halo-card p-6">
+                    <div class="bg-gray-800 w-10 h-10 rounded mb-4 flex items-center justify-center border border-gray-600">
+                        <span class="text-[#00e800] font-bold">3</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-3 ui-text">Consultoria & Empreendedorismo</h4>
+                    <p class="text-sm reading-text mb-4 text-gray-400">
+                        Desenvolvimento de mindset de dono/CEO para dialogar com alta gestão. Fortalecimento expressivo da autoridade (Brand pessoal) para mercados premium.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Próximo Passo: Call to Action -->
+        <section class="text-center py-16 border-t border-[rgba(255,255,255,0.05)]">
+            <h3 class="text-2xl font-bold mb-4 ui-text text-white">Pronto para Mapear a Trilha Ideal?</h3>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto reading-text">
+                Podemos avançar estruturando um quadro pragmático: <strong class="text-white">Objetivo × Tipo de Programa × Investimento × Formato</strong>, utilizando suas prioridades de negócios para filtragem fina.
+            </p>
+            <button class="ghost-neon" aria-label="Gerar Matriz de Decisão">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+                <span>Processar Matriz de Decisão (AI)</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer V6.0 Strict -->
+    <footer class="border-t border-[rgba(255,255,255,0.05)] bg-[rgba(6,25,42,0.9)] text-center py-8">
+        <p class="text-sm text-gray-500 ui-text">
+            <a href="mailto:cleberdonato@ecossistemalive.com.br" class="hover:text-[#00e800] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#00e800]">
+                &copy; Powered by Cléber Donato.
+            </a>
+        </p>
+    </footer>
+
+    <!-- Scripts de Microinterações e IA Similada -->
+    <script>
+        // Inicializa Lucide Icons
+        lucide.createIcons();
+
+        // Física da Luz e Refração (Desktop apenas)
+        const updateMousePosition = (e) => {
+            const { clientX, clientY } = e;
+            document.documentElement.style.setProperty('--mouse-x', `${clientX}px`);
+            document.documentElement.style.setProperty('--mouse-y', `${clientY}px`);
+        };
+
+        // Escuta o movimento apenas se o dispositivo suportar hover
+        if (window.matchMedia("(hover: hover)").matches) {
+            document.addEventListener('mousemove', updateMousePosition);
+        }
+
+        // Tipografia Cinética baseada em Scroll
+        const kineticTitle = document.getElementById('mainTitle');
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            
+            // Ajusta tracking sutil do H1 (Kinetic Effect)
+            if(scrollPos < 500 && kineticTitle) {
+                const letterSpacing = -0.05 + (scrollPos * 0.0001); // Oscilação sutil
+                const bgPosition = scrollPos * 0.1;
+                kineticTitle.style.letterSpacing = `${letterSpacing}em`;
+                kineticTitle.style.backgroundPosition = `${bgPosition}% 50%`;
+            }
+
+            // Efeito de sombra/blur no header
+            if (scrollPos > 50) {
+                header.style.background = 'rgba(6, 25, 42, 0.9)';
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                header.style.background = 'rgba(6, 25, 42, 0.8)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // IA Simulada (Adaptação para Leitura Analítica após 30s)
+        const aiStatusText = document.getElementById('aiStatus');
+        
+        setTimeout(() => {
+            document.body.classList.add('analytical-mode');
+            
+            // Atualiza status na UI
+            if(aiStatusText) {
+                aiStatusText.innerHTML = `<div class="ai-dot" style="background: #ffffff; animation: none;"></div> IA: Deep Reading Mode Ativo`;
+                aiStatusText.style.color = '#ffffff';
+                
+                // Retorna ao pulso após alguns segundos
+                setTimeout(() => {
+                     aiStatusText.innerHTML = `<div class="ai-dot"></div> Modo Analítico Mantido`;
+                     aiStatusText.style.color = 'var(--live-accent)';
+                }, 4000);
+            }
+        }, 30000); // 30 segundos
+        
+    </script>
+</body>
+</html>
